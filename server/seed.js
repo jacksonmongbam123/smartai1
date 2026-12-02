@@ -1,5 +1,10 @@
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const mongoose = require('mongoose');
+const uri = () => {
+  const u = process.env.MONGO_URI || process.env.MONGODB_URI;
+  if (!u) { console.error('MONGO_URI is not set. Create server/.env (see server/.env.example).'); process.exit(1); }
+  return u;
+};
 const Plan = require('./models/Plan');
 const Testimonial = require('./models/Testimonial');
 const Faq = require('./models/Faq');
@@ -42,7 +47,7 @@ const faqs = [
 ].map(([question, answer], i) => ({ question, answer, order: i }));
 
 (async () => {
-  await mongoose.connect(process.env.MONGO_URI || process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/mysa_clone');
+  await mongoose.connect(uri());
   await Promise.all([Plan.deleteMany(), Testimonial.deleteMany(), Faq.deleteMany()]);
   await Plan.insertMany(plans);
   await Testimonial.insertMany(testimonials);
