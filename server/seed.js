@@ -42,7 +42,7 @@ const faqs = [
 ].map(([question, answer], i) => ({ question, answer, order: i }));
 
 (async () => {
-  await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/mysa_clone');
+  await mongoose.connect(process.env.MONGO_URI || process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/mysa_clone');
   await Promise.all([Plan.deleteMany(), Testimonial.deleteMany(), Faq.deleteMany()]);
   await Plan.insertMany(plans);
   await Testimonial.insertMany(testimonials);
